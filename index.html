@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Naftallin Habibie</title>
+  <link rel="icon" type="png" href="Logo_Web_Habibie_Official.jpg" />
+  <style>
+    :root{
+      --bg:#ffd6f6;
+      --bg2:#a1f7ff;
+      --card:#ffffffee;
+      --accent:#ff4d6d;
+      --accent2:#ffce3c;
+      --text:#222;
+      --overlay: rgba(0,0,0,0.55);
+    }
+    *{box-sizing:border-box;font-family:"Poppins",ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    html,body{height:100%;margin:0;background:linear-gradient(135deg,var(--bg),var(--bg2));color:var(--text)}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+    .card{width:980px;max-width:100%;background:var(--card);border-radius:24px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,0.15);position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+    header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .title{font-size:26px;font-weight:800;letter-spacing:0.2px;color:#ff2d55}
+    .sub{font-size:14px;color:#444;max-width:600px}
+    .badge{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,0.25)}
+
+    .stage{margin-top:22px;display:grid;grid-template-columns:1fr 420px;gap:22px}
+    .left{padding:20px;background:linear-gradient(135deg,#fff,#ffeef7);border-radius:18px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 24px rgba(255,105,135,0.25)}
+    .right{padding:18px;background:linear-gradient(135deg,#fff,#effcff);border-radius:18px;box-shadow:inset 0 0 24px rgba(0,150,255,0.18)}
+
+    .dancer{width:220px;height:220px;border-radius:20px;background:radial-gradient(circle at top,#ffb8c6,#ff4d6d);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(255,77,109,0.4)}
+    .person{font-size:72px;transform-origin:center;display:inline-block;animation: bounce 900ms infinite ease-in-out, sway 1600ms infinite ease-in-out}
+    @keyframes bounce {0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+    @keyframes sway {0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+
+    canvas.conf{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    button{background:linear-gradient(90deg,rgba(255,255,255,0.75),rgba(255,255,255,0.55));border:1px solid rgba(0,0,0,0.05);color:var(--accent);padding:12px 18px;border-radius:12px;cursor:pointer;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:transform .15s}
+    button:hover{transform:translateY(-2px) scale(1.03)}
+    button.primary{background:linear-gradient(90deg,var(--accent),#ff7890);color:#fff;border:none;box-shadow:0 4px 14px rgba(255,77,109,0.45)}
+    .cheer{margin-top:14px;color:#444;font-weight:600;text-align:center}
+
+    .tap-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .tap-area{height:160px;border-radius:14px;border:3px dashed rgba(255,77,109,0.4);display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(255,255,255,0.8);user-select:none;touch-action:manipulation}
+    .counter{font-size:34px;font-weight:900;color:#ff2d55}
+    .player-label{font-size:14px;color:#444;font-weight:700;margin-bottom:6px}
+
+    .duel-area{margin-top:12px;padding:12px;border:2px dashed #ff4d6d;border-radius:14px;background:rgba(255,255,255,0.65);text-align:center}
+    .player{font-weight:700;font-size:16px;color:#ff2d55;margin:6px 0}
+    .score{font-size:20px;color:#ff7890;font-weight:800}
+
+    footer{margin-top:22px;text-align:center;color:#555;font-size:14px;font-weight:500}
+
+    .sparkle{position:absolute;font-size:20px;animation: float 6s infinite ease-in-out}
+    @keyframes float{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(20deg)}100%{transform:translateY(0) rotate(0)}}
+
+    /* foto galeri */
+    .photo-bar {
+      margin: 22px auto;
+      padding: 14px;
+      background: linear-gradient(135deg,#fff,#fff9f9);
+      border-radius: 18px;
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.08);
+      max-width: 680px;
+      text-align: center;
+    }
+    .photo-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .photo-grid img {
+      height: 120px;
+      width: 120px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      transition: transform .25s;
+    }
+    .photo-grid img:hover {
+      transform: scale(1.05) rotate(-1deg);
+    }
+
+    /* pesan rahasia */
+    .secret {margin: 20px auto;text-align: center;}
+    .secret-btn {
+      background: linear-gradient(90deg,#ff4d6d,#ff8a9f);
+      color:#fff;border:none;border-radius:16px;
+      padding:12px 20px;font-weight:700;
+      cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+    .secret-btn:hover {transform:scale(1.05);}
+    .secret-card {
+      display:none;margin-top:14px;background:#fff7f9;
+      padding:18px;border-radius:14px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.1);
+      font-size:15px;color:#444;animation:fadeIn .5s ease;
+    }
+    @keyframes fadeIn {from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+    /* hati jatuh */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      color: #ff4d6d;
+      animation: fall linear forwards;
+      z-index: 9999;
+      pointer-events:none;
+    }
+    @keyframes fall {
+      to {transform: translateY(110vh) rotate(360deg);opacity: 0;}
+    }
+
+    /* overlay full layar */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: none; /* default hidden */
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* kartu surprise di tengah */
+.surprise-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.3s ease;
+  max-width: 320px;
+}
+
+/* animasi muncul */
+.surprise-card.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.surprise-emoji {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.surprise-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #ff2d55;
+}
+
+.surprise-body {
+  font-size: 15px;
+  margin-bottom: 14px;
+  color: #444;
+}
+
+    @media(max-width:880px){.stage{grid-template-columns:1fr;}.right{order:2}.title{font-size:22px}.card{padding:16px}.tap-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <canvas class="conf" id="conf"></canvas>
+      <!-- hiasan -->
+      <div class="sparkle" style="top:10px;left:20px">✨</div>
+      <div class="sparkle" style="bottom:20px;right:40px">🌸</div>
+      <div class="sparkle" style="top:50%;left:-10px">💖</div>
+      <div class="sparkle" style="top:80%;right:10px">🌟</div>
+      <div class="sparkle" style="top:15%;right:15%">🔥</div>
+      <div class="sparkle" style="bottom:10%;left:10%">🍀</div>
+
+      <header>
+        <div class="badge">Hadiah Spesial</div>
+        <div>
+          <div class="title">Semangat Sayanggg 💃</div>
+          <div class="sub">Semoga suka yaaa</div>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="left">
+          <div class="dancer"><div class="person" id="emoji">💃</div></div>
+          <div style="margin-top:16px;text-align:center">
+            <div style="font-weight:700;font-size:20px;color:#ff2d55">Kata-kata semangat</div>
+            <div class="cheer" id="cheer">Kamu pasti bisa! Fokus terus yaa 😉</div>
+          </div>
+          <div class="controls" style="margin-top:16px">
+            <button id="confettiBtn" class="primary">Semarak! (Konfeti)</button>
+            <button id="swapBtn">Ganti Emoji</button>
+          </div>
+        </div>
+
+        <aside class="right">
+          <div style="font-weight:800;margin-bottom:10px;color:#ff2d55">Mini-game: Tap Cheer (2 Player)</div>
+          <div class="tap-grid">
+            <div class="tap-area" id="tapArea1"><div class="player-label">Player 1</div><div class="counter" id="count1">0</div></div>
+            <div class="tap-area" id="tapArea2"><div class="player-label">Player 2</div><div class="counter" id="count2">0</div></div>
+          </div>
+          <div class="duel-area"><div class="player">Skor Sekarang — P1: <span class="score" id="score1">0</span> • P2: <span class="score" id="score2">0</span></div><button id="resetBoth">Reset Both</button></div>
+        </aside>
+      </div>
+
+      <!-- foto bar -->
+      <div class="photo-bar">
+        <div class="photo-grid">
+          <img src="WhatsApp Image 2025-09-06 at 23.59.26_93ab8ab2.jpg" alt="foto lucu 1">
+          <img src="WhatsApp Image 2025-09-06 at 23.59.26_c3059363.jpg" alt="foto lucu 2">
+          <img src="WhatsApp Image 2025-09-06 at 23.59.26_d235246f.jpg" alt="foto lucu 3">
+          <img src="WhatsApp Image 2025-09-06 at 23.59.27_3938696b.jpg" alt="foto lucu 4">
+        </div>
+      </div>
+
+      <!-- pesan rahasia -->
+      <div class="secret">
+        <button class="secret-btn" id="secretBtn">💌 Lihat Pesan Rahasia</button>
+        <div class="secret-card" id="secretCard">
+          Haii sayanggg, aku bangga banget sama kamu 💖<br>
+          Jangan pernah ragu sama kemampuanmu ya.<br>
+          Aku bakal selalu dukung dan semangatin kamu, Love Youu 💖✨🔥
+        </div>
+      </div>
+
+      <footer>Semoga menang—kalau menang, kita ngedate😜</footer>
+    </div>
+  </div>
+
+  <!-- overlay surprise -->
+  <div class="overlay" id="overlay">
+    <div class="surprise-card" id="surpriseCard">
+      <div class="surprise-emoji" id="surpriseEmoji">🎉</div>
+      <div class="surprise-title" id="surpriseTitle"></div>
+      <div class="surprise-body" id="surpriseBody"></div>
+      <button id="closeSurprise" class="primary">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // konfeti
+    const conf=document.getElementById('conf');let ctx=conf.getContext('2d');
+    function resize(){conf.width=conf.clientWidth*devicePixelRatio;conf.height=conf.clientHeight*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);}window.addEventListener('resize',resize);resize();
+    let pieces=[],raf;function spawnConfetti(count=140){cancelAnimationFrame(raf);pieces=[];for(let i=0;i<count;i++){pieces.push({x:Math.random()*conf.clientWidth,y:-Math.random()*conf.clientHeight,vy:2+Math.random()*5,rv:Math.random()*360,w:6+Math.random()*10,color:`hsl(${Math.random()*360} 90% 60%)`,r:Math.random()*6});}animateConfetti();setTimeout(()=>{cancelAnimationFrame(raf);ctx.clearRect(0,0,conf.clientWidth,conf.clientHeight);},4500);}
+    function animateConfetti(){ctx.clearRect(0,0,conf.clientWidth,conf.clientHeight);for(let p of pieces){p.y+=p.vy;p.x+=Math.sin(p.y/20);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rv*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.r,p.w,p.r*2);ctx.restore();}raf=requestAnimationFrame(animateConfetti);}
+    document.getElementById('confettiBtn').addEventListener('click',()=>spawnConfetti(120));
+    document.getElementById('swapBtn').addEventListener('click',()=>{const emojis=['💃','🕺','🩰','🦄','🧚‍♀️','🤸‍♀️','🪩'];document.getElementById('emoji').textContent=emojis[Math.floor(Math.random()*emojis.length)];});
+
+    // tap game
+    let c1=0,c2=0;const c1El=document.getElementById('count1');const c2El=document.getElementById('count2');const s1=document.getElementById('score1');const s2=document.getElementById('score2');let surpriseFor=null;
+    function handleTap(p){if(p===1){c1++;c1El.textContent=c1;s1.textContent=c1;if(c1===30&&surpriseFor!=='p1'){surpriseFor='p1';showSurprise('Player 1');}}else{c2++;c2El.textContent=c2;s2.textContent=c2;if(c2===30&&surpriseFor!=='p2'){surpriseFor='p2';showSurprise('Player 2');}}}
+    document.getElementById('tapArea1').addEventListener('click',()=>handleTap(1));
+    document.getElementById('tapArea2').addEventListener('click',()=>handleTap(2));
+    document.getElementById('resetBoth').addEventListener('click',()=>{c1=0;c2=0;c1El.textContent='0';c2El.textContent='0';s1.textContent='0';s2.textContent='0';surpriseFor=null;});
+
+    function showSurprise(who){document.getElementById('surpriseTitle').textContent=`${who} mencapai 30 Tap! 🎉`;document.getElementById('surpriseBody').textContent='Semangatnya membara 🔥';document.getElementById('surpriseEmoji').textContent=(who==='Player 1')?'🏆':'🎖️';document.getElementById('overlay').style.display='flex';setTimeout(()=>{document.getElementById('surpriseCard').classList.add('show');},20);spawnConfetti(220);}
+    document.getElementById('closeSurprise').addEventListener('click',()=>{document.getElementById('surpriseCard').classList.remove('show');setTimeout(()=>{document.getElementById('overlay').style.display='none';},300);});
+
+    // pesan rahasia + hati jatuh
+    const secretBtn=document.getElementById('secretBtn');
+    const secretCard=document.getElementById('secretCard');
+    let heartInterval;
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      const emojis = ["💖","💕","💞","💓"];
+      heart.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 16 + Math.random() * 24 + "px";
+      heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),5000);
+    }
+    secretBtn.addEventListener("click",()=>{
+      if(secretCard.style.display==="block"){
+        secretCard.style.display="none";
+        clearInterval(heartInterval);
+      } else {
+        secretCard.style.display="block";
+        heartInterval=setInterval(createHeart,400);
+      }
+    });
+  </script>
+</body>
+</html>
